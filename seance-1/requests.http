@@ -1,0 +1,49 @@
+# Works with every server in this folder (all run on port 3000).
+# How to run: see "Test with requests.http" in README.md.
+
+@base = http://localhost:3000
+@token = Bearer workshop
+
+### Hello (00-hello-server only)
+GET {{base}}/
+
+### List tasks
+GET {{base}}/tasks
+
+### Create a task (send this first: the next requests use its id)
+# @name createTask
+POST {{base}}/tasks
+Authorization: {{token}}
+Content-Type: application/json
+
+{"title": "Learn HTTP"}
+
+### Get the task we just created
+GET {{base}}/tasks/{{createTask.response.body.$.id}}
+
+### Replace it
+PUT {{base}}/tasks/{{createTask.response.body.$.id}}
+Authorization: {{token}}
+Content-Type: application/json
+
+{"title": "Learn HTTP", "done": true}
+
+### Delete it
+DELETE {{base}}/tasks/{{createTask.response.body.$.id}}
+Authorization: {{token}}
+
+### Error 401: no token
+POST {{base}}/tasks
+Content-Type: application/json
+
+{"title": "No token"}
+
+### Error 400: missing title
+POST {{base}}/tasks
+Authorization: {{token}}
+Content-Type: application/json
+
+{}
+
+### Error 404: unknown id
+GET {{base}}/tasks/999

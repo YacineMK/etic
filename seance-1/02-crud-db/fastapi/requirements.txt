@@ -1,0 +1,3 @@
+fastapi[standard]==0.168.1
+sqlmodel
+psycopg[binary]

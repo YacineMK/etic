@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: workshop
+      POSTGRES_PASSWORD: workshop
+      POSTGRES_DB: modeling
+    ports:
+      - "5432:5432" # stop the séance-1 database first: same port
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql:/sql:ro # lets psql inside the container run the .sql files
+
+volumes:
+  pgdata:

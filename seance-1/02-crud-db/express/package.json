@@ -1,0 +1,16 @@
+{
+  "name": "crud-db-express",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:push": "prisma db push",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.16.0",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "prisma": "^6.16.0"
+  }
+}

@@ -125,6 +125,7 @@ go run .
 ```
 
 **Check:** create a few tasks, restart the server, then list the tasks again: they are still there.
+Each ORM names its table differently (`Task`, `task`, `tasks`), so tasks created with Express won't show up in FastAPI or Fiber.
 
 ### Session 2 — SQL (modeling, joins, performance)
 

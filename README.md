@@ -11,6 +11,7 @@ seance-1/
   requests.http       ready-made requests to test any of them
 seance-2/
   sql/                data modeling, joins and performance, in plain SQL
+ressources/           what to learn after the workshop (FastAPI, Docker, DevOps, system design)
 ```
 
 ## 1. Install the tools (once)

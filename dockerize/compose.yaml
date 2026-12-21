@@ -1,0 +1,38 @@
+# Every ${...} comes from the .env file next to this one (cp .env.example .env)
+services:
+  api:
+    build: . # the Dockerfile in this folder
+    ports:
+      - "${API_PORT}:3000" # your machine:container
+    environment:
+      # the hostnames "db" and "cache" are the service names below
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      REDIS_URL: redis://cache:6379/0
+      API_TOKEN: ${API_TOKEN}
+      CACHE_TTL: ${CACHE_TTL}
+    depends_on:
+      db:
+        condition: service_healthy # wait until PostgreSQL accepts connections, not just "started"
+      cache:
+        condition: service_started
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?missing .env - run cp .env.example .env}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data # data survives "docker compose down"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 2s
+      retries: 15
+    # no "ports": only the api can reach it, on the compose network
+
+  cache:
+    image: redis:8-alpine
+    # no "ports" and no volume: a cache can be lost, PostgreSQL still has the data
+
+volumes:
+  pgdata:

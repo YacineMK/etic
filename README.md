@@ -11,6 +11,7 @@ seance-1/
   requests.http       ready-made requests to test any of them
 seance-2/
   sql/                data modeling, joins and performance, in plain SQL
+dockerize/            the FastAPI API with PostgreSQL and Redis, all in Docker (settings in .env)
 ressources/           what to learn after the workshop (FastAPI, Docker, DevOps, system design)
 ```
 
@@ -149,6 +150,18 @@ docker compose exec db psql -U workshop -d modeling -f /sql/04-performance.sql
 - To start again from zero, run `01` then `02` again.
 
 More details: [seance-2/README.md](seance-2/README.md).
+
+### Dockerize — FastAPI + PostgreSQL + Redis
+
+Everything runs in Docker, nothing to install except Docker. Stop the other servers on port 3000 first.
+
+```bash
+cd dockerize
+cp .env.example .env
+docker compose up --build
+```
+
+Step-by-step explanation: [dockerize/README.md](dockerize/README.md).
 
 ## 3. Test the API
 
